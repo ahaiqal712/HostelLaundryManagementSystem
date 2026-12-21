@@ -12,7 +12,7 @@ package hostellaundrymanagementsystem;
 
 public class MachineFactory {
 
-  public static Machine createMachineByVariant(String type, String machineID, String variantCode) {
+    public static Machine createMachineByVariant(String type, String machineID, String variantCode) {
         if (type == null || variantCode == null) {
             throw new IllegalArgumentException("Type and variant cannot be null.");
         }
