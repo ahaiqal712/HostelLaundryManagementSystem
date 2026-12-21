@@ -22,8 +22,9 @@ public class HostelLaundryManagementSystem {
         // Initialize shared system data
         List<Machine> machines = new ArrayList<>();
 
-        MachineFactory.createMachine("Washer", "M01");
-        MachineFactory.createMachine("Dryer", "M02");
+        machines.add(MachineFactory.createMachineByVariant("Washer", "M01", "8KG"));
+        machines.add(MachineFactory.createMachineByVariant("Dryer", "M02", "8KG"));
+
 
         List<Booking> bookings = new ArrayList<>();
         List<Payment> payments = new ArrayList<>();
