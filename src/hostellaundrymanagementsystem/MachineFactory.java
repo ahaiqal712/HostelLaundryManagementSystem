@@ -1,7 +1,18 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package hostellaundrymanagementsystem;
+
+/**
+ * GROUP PROJECT
+ * CA23112
+ * MUHAMMAD ALIF HAIQAL BIN ZAINUDDIN
+ */
+
 public class MachineFactory {
 
-    // Existing preset creation by variant code (8KG, 12KG, 16KG)
-    public static Machine createMachineByVariant(String type, String machineID, String variantCode) {
+  public static Machine createMachineByVariant(String type, String machineID, String variantCode) {
         if (type == null || variantCode == null) {
             throw new IllegalArgumentException("Type and variant cannot be null.");
         }
@@ -38,8 +49,8 @@ public class MachineFactory {
         throw new IllegalArgumentException("Unknown machine type: " + type);
     }
 
-    // New: Fully customizable capacity, duration, and price
-    public static Machine createCustomMachine(String type, String machineID, double pricePerCycle, double capacityKg, int durationMinutes) {
+    // Method createMachine
+ public static Machine createMachine(String type, String machineID, double pricePerCycle, double capacityKg, int durationMinutes) {
         if (type == null || machineID == null || machineID.trim().isEmpty()) {
             throw new IllegalArgumentException("Type and Machine ID cannot be empty.");
         }
