@@ -7,7 +7,7 @@ package hostellaundrymanagementsystem;
 /**
  *
  * CB25074 NURUL ASYIKIN BINTI AHMAD SUFIAN
- */    
+ */
 import java.util.List;
 import java.util.Scanner;
 
@@ -59,14 +59,14 @@ public class AdminInterface {
 
                 case 1:
                     System.out.print("Enter Machine Type (Washer / Dryer): ");
-                    String type = scanner.nextLine();
+                    String type = scanner.nextLine().trim();
 
-                    addMachine(type);
+                    addMachine(scanner, type);
                     break;
 
                 case 2:
                     System.out.print("Enter Machine ID to update: ");
-                    String updateId = scanner.nextLine();
+                    String updateId = scanner.nextLine().trim();
 
                     Machine mToUpdate = findMachineById(updateId);
 
@@ -79,7 +79,7 @@ public class AdminInterface {
 
                 case 3:
                     System.out.print("Enter Machine ID: ");
-                    String statusId = scanner.nextLine();
+                    String statusId = scanner.nextLine().trim();
 
                     Machine mStatus = findMachineById(statusId);
 
@@ -88,7 +88,7 @@ public class AdminInterface {
                         System.out.print("Enter new status "
                                 + "(Available / Booked / In Use / Maintenance): ");
 
-                        String newStatus = scanner.nextLine();
+                        String newStatus = scanner.nextLine().trim();
 
                         updateMachineStatus(mStatus, newStatus);
 
@@ -116,29 +116,93 @@ public class AdminInterface {
         } while (choice != 6);
     }
 
-    // Add Machine via MachineFactory
-    public Machine addMachine(String type) {
+    // Add Machine with preset or custom capacity/price/duration
+    public Machine addMachine(Scanner scanner, String type) {
 
-        if (type == null ||
-                (!type.equalsIgnoreCase("Washer")
-                && !type.equalsIgnoreCase("Dryer"))) {
-
+        if (!isValidMachineType(type)) {
             System.out.println("Invalid machine type.");
             return null;
         }
 
-        String newId = String.format("M%02d", machines.size() + 1);
+        String newId = generateNextMachineId();
+
+        System.out.println("\nSelect Machine Configuration for " + newId + ":");
+        System.out.println("1. 8KG  (Washer RM5.00 / Dryer RM4.00)");
+        System.out.println("2. 12KG (Washer RM7.50 / Dryer RM6.00)");
+        System.out.println("3. 16KG (Washer RM10.00 / Dryer RM8.00)");
+        System.out.println("4. Custom capacity, duration, and price");
+        System.out.print("Enter option (1-4): ");
+
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid option. Machine was not added.");
+            scanner.nextLine();
+            return null;
+        }
+
+        int option = scanner.nextInt();
+        scanner.nextLine();
 
         try {
-            Machine newMachine = MachineFactory.createMachine(type, newId);
+            Machine newMachine;
+
+            switch (option) {
+                case 1:
+                    newMachine = MachineFactory.createMachineByVariant(type, newId, "8KG");
+                    break;
+                case 2:
+                    newMachine = MachineFactory.createMachineByVariant(type, newId, "12KG");
+                    break;
+                case 3:
+                    newMachine = MachineFactory.createMachineByVariant(type, newId, "16KG");
+                    break;
+                case 4:
+                    System.out.print("Enter custom capacity (kg): ");
+                    double capacity = Double.parseDouble(scanner.nextLine().trim());
+
+                    System.out.print("Enter custom price per cycle (RM): ");
+                    double price = Double.parseDouble(scanner.nextLine().trim());
+
+                    System.out.print("Enter cycle duration (minutes): ");
+                    int duration = Integer.parseInt(scanner.nextLine().trim());
+
+                    newMachine = MachineFactory.createMachine(type, newId, price, capacity, duration);
+                    break;
+                default:
+                    System.out.println("Invalid option. Machine was not added.");
+                    return null;
+            }
+
+            return admin.addMachine(newMachine, machines);
+
+        } catch (NumberFormatException ex) {
+            System.out.println("Invalid numeric input. Machine was not added.");
+            return null;
+        } catch (IllegalArgumentException ex) {
+            System.out.println(ex.getMessage());
+            return null;
+        }
+    }
+
+    // Keep 1-arg overload for backward compatibility (defaults to 8KG)
+    public Machine addMachine(String type) {
+
+        if (!isValidMachineType(type)) {
+            System.out.println("Invalid machine type.");
+            return null;
+        }
+
+        String newId = generateNextMachineId();
+
+        try {
+            Machine newMachine = MachineFactory.createMachineByVariant(type, newId, "8KG");
             return admin.addMachine(newMachine, machines);
         } catch (IllegalArgumentException ex) {
             System.out.println(ex.getMessage());
             return null;
         }
     }
-    
-    //Update Machine type
+
+    // Update Machine type
     public void updateMachine(Machine machine) {
 
         String newType = machine.getMachineType().equalsIgnoreCase("Washing Machine")
@@ -176,6 +240,22 @@ public class AdminInterface {
         admin.checkPayment(allPayments);
     }
 
+    private boolean isValidMachineType(String type) {
+        return type != null
+                && (type.equalsIgnoreCase("Washer") || type.equalsIgnoreCase("Dryer"));
+    }
+
+    private String generateNextMachineId() {
+        int nextNum = machines.size() + 1;
+        String candidate = String.format("M%02d", nextNum);
+
+        while (findMachineById(candidate) != null) {
+            nextNum++;
+            candidate = String.format("M%02d", nextNum);
+        }
+        return candidate;
+    }
+
     // Find Machine by ID
     private Machine findMachineById(String id) {
 
@@ -189,6 +269,3 @@ public class AdminInterface {
         return null;
     }
 }
-
-    
-
