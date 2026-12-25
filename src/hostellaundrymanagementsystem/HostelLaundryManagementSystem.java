@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package hostellaundrymanagementsystem;
 
 /**
@@ -12,10 +8,15 @@ package hostellaundrymanagementsystem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import javax.swing.SwingUtilities;
 
 public class HostelLaundryManagementSystem {
 
     public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new LaundrySwingGUI().setVisible(true));
+    }
+
+    public static void runConsoleMenu(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
