@@ -9,7 +9,6 @@ import java.awt.*;
 import java.sql.Connection;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 public class LaundrySwingGUI extends JFrame {
@@ -264,10 +263,24 @@ public class LaundrySwingGUI extends JFrame {
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         controls.setOpaque(false);
 
-        JFormattedTextField dateField = new JFormattedTextField(new SimpleDateFormat("yyyy-MM-dd"));
-        dateField.setValue(Calendar.getInstance().getTime());
+        JTextField dateField = new JTextField() {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                super.paintComponent(graphics);
+                if (getText().isEmpty() && !isFocusOwner()) {
+                    Graphics2D g2 = (Graphics2D) graphics.create();
+                    g2.setColor(MUTED);
+                    g2.setFont(getFont());
+                    Insets insets = getInsets();
+                    g2.drawString("yyyy-mm-dd", insets.left + 2,
+                            getHeight() / 2 + g2.getFontMetrics().getAscent() / 2 - 2);
+                    g2.dispose();
+                }
+            }
+        };
         dateField.setColumns(10);
         dateField.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        dateField.setToolTipText("Date format: yyyy-mm-dd");
 
         JComboBox<String> timeField = new JComboBox<>(new String[]{"08:00 AM", "10:00 AM", "12:00 PM", "02:00 PM", "04:00 PM", "06:00 PM", "08:00 PM"});
 
@@ -297,7 +310,16 @@ public class LaundrySwingGUI extends JFrame {
                 return;
             }
 
-            String date = new SimpleDateFormat("yyyy-MM-dd").format(dateField.getValue());
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            dateFormat.setLenient(false);
+            String date;
+            try {
+                date = dateFormat.format(dateFormat.parse(dateField.getText().trim()));
+            } catch (java.text.ParseException ex) {
+                showError("Enter a valid date in yyyy-mm-dd format.");
+                dateField.requestFocusInWindow();
+                return;
+            }
             String time = timeField.getSelectedItem().toString();
             Booking booking = student.makeBooking(machine, date + " " + time);
             if (booking != null) {
