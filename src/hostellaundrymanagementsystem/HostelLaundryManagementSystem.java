@@ -13,7 +13,7 @@ import javax.swing.SwingUtilities;
 public class HostelLaundryManagementSystem {
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new LaundrySwingGUI().setVisible(true));
+        SwingUtilities.invokeLater(() -> new LaundryGUI().setVisible(true));
     }
 
     public static void runConsoleMenu(String[] args) {

@@ -11,7 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LaundrySwingGUI extends JFrame {
+public class LaundryGUI extends JFrame {
 
     private static final Color NAVY = new Color(32, 50, 74);
     private static final Color NAVY_DARK = new Color(24, 38, 58);
@@ -35,7 +35,7 @@ public class LaundrySwingGUI extends JFrame {
     private CardLayout contentLayout;
     private JLabel dbStatus;
 
-    public LaundrySwingGUI() {
+    public LaundryGUI() {
         student.register();
         admin.register();
         machines.add(MachineFactory.createMachineByVariant("Washer", "M01", "8KG"));
