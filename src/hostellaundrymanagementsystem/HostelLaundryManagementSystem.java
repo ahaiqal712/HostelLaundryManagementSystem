@@ -13,6 +13,17 @@ import javax.swing.SwingUtilities;
 public class HostelLaundryManagementSystem {
 
     public static void main(String[] args) {
+        if (args.length > 0) {
+            if (args.length == 1 && "--console".equalsIgnoreCase(args[0])) {
+                runConsoleMenu(args);
+                return;
+            }
+            if (args.length != 1 || !"--gui".equalsIgnoreCase(args[0])) {
+                System.err.println("Usage: java -jar HostelLaundryManagementSystem.jar [--gui|--console]");
+                System.exit(2);
+            }
+        }
+
         SwingUtilities.invokeLater(() -> new LaundryGUI().setVisible(true));
     }
 
