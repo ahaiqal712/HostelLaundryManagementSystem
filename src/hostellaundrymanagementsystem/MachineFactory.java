@@ -3,9 +3,7 @@ package hostellaundrymanagementsystem;
 import java.util.List;
 
 /**
- * GROUP PROJECT
- * CA23112
- * MUHAMMAD ALIF HAIQAL BIN ZAINUDDIN
+ * CA23112 MUHAMMAD ALIF HAIQAL BIN ZAINUDDIN
  */
 
 public class MachineFactory {

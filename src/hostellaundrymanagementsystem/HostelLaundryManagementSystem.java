@@ -1,7 +1,6 @@
 package hostellaundrymanagementsystem;
 
 /**
- *
  * CB25074, CB24044, CB25080, CA23112
  */
 

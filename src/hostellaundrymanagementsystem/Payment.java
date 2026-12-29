@@ -1,8 +1,7 @@
 package hostellaundrymanagementsystem;
 
 /**
-NAME : HASYA FILZAH BINTI FARID KAMIL
-ID : CB25080
+ *CB25080 HASYA FILZAH BINTI FARID KAMIL
  */
 public class Payment {
     private String paymentID, paymentMethod, paymentStatus;

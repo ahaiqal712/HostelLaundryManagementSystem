@@ -1,7 +1,6 @@
 package hostellaundrymanagementsystem;
 
 /**
- *
  * CB25074 NURUL ASYIKIN BINTI AHMAD SUFIAN
  */
 
