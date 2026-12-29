@@ -41,8 +41,9 @@ public class LaundryGUI extends JFrame {
     public LaundryGUI() {
         student.register();
         admin.register();
-        machines.add(MachineFactory.createMachineByVariant("Washer", "M01", "8KG"));
+        machines.add(MachineFactory.createMachineByVariant("Washer", "W01", "8KG"));
         machines.add(MachineFactory.createMachineByVariant("Dryer", "D01", "8KG"));
+
 
         setTitle("Hostel Laundry Management System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

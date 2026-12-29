@@ -12,35 +12,58 @@ public class MachineFactory {
         if (type != null && type.trim().equalsIgnoreCase("Dryer")) {
             return "D";
         }
-        return "M";
+        return "W";
     }
 
     public static String generateNextMachineId(String type, List<Machine> machines) {
         String prefix = getMachineIdPrefix(type);
         int next = 1;
 
-        while (machines != null) {
-            String candidate = String.format(prefix + "%02d", next);
-            boolean exists = false;
-
+        if (machines != null) {
             for (Machine machine : machines) {
-                if (machine != null
-                        && machine.getMachineID().equalsIgnoreCase(candidate)) {
-                    exists = true;
-                    break;
+                if (machine == null || machine.getMachineID() == null) {
+                    continue;
+                }
+
+                String id = machine.getMachineID().trim().toUpperCase();
+                if (!id.startsWith(prefix)) {
+                    continue;
+                }
+
+                String digits = id.substring(prefix.length()).replaceAll("\\D+", "");
+                if (!digits.isEmpty()) {
+                    try {
+                        next = Math.max(next, Integer.parseInt(digits) + 1);
+                    } catch (NumberFormatException ignored) {
+                    }
                 }
             }
-
-            if (!exists) {
-                return candidate;
-            }
-            next++;
         }
 
-        return prefix + "01";
+        String candidate;
+        do {
+            candidate = String.format(prefix + "%02d", next++);
+        } while (machineIdExists(candidate, machines));
+
+        return candidate;
     }
 
-    public static Machine createMachineByVariant(String type, String machineID, String variantCode) {
+    private static boolean machineIdExists(String candidate, List<Machine> machines) {
+        if (machines == null) {
+            return false;
+        }
+
+        for (Machine machine : machines) {
+            if (machine != null && machine.getMachineID() != null
+                    && machine.getMachineID().equalsIgnoreCase(candidate)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static Machine createMachineByVariant(String type, String machineID,
+                                                  String variantCode) {
         if (type == null || variantCode == null) {
             throw new IllegalArgumentException("Type and variant cannot be null.");
         }
@@ -48,7 +71,9 @@ public class MachineFactory {
         String normalizedType = type.trim().toLowerCase();
         String normalizedVariant = variantCode.trim().toUpperCase();
 
-        if (normalizedType.equals("washer") || normalizedType.equals("washingmachine") || normalizedType.equals("washing machine")) {
+        if (normalizedType.equals("washer")
+                || normalizedType.equals("washingmachine")
+                || normalizedType.equals("washing machine")) {
             switch (normalizedVariant) {
                 case "8KG":
                     return new WashingMachine(machineID, 5.00, 8.0, 45);
@@ -77,8 +102,9 @@ public class MachineFactory {
         throw new IllegalArgumentException("Unknown machine type: " + type);
     }
 
-    // Method createMachine
- public static Machine createMachine(String type, String machineID, double pricePerCycle, double capacityKg, int durationMinutes) {
+    public static Machine createMachine(String type, String machineID,
+                                        double pricePerCycle, double capacityKg,
+                                        int durationMinutes) {
         if (type == null || machineID == null || machineID.trim().isEmpty()) {
             throw new IllegalArgumentException("Type and Machine ID cannot be empty.");
         }
@@ -87,7 +113,9 @@ public class MachineFactory {
         }
 
         String normalizedType = type.trim().toLowerCase();
-        if (normalizedType.equals("washer") || normalizedType.equals("washingmachine") || normalizedType.equals("washing machine")) {
+        if (normalizedType.equals("washer")
+                || normalizedType.equals("washingmachine")
+                || normalizedType.equals("washing machine")) {
             return new WashingMachine(machineID.trim(), pricePerCycle, capacityKg, durationMinutes);
         }
         if (normalizedType.equals("dryer")) {
@@ -96,4 +124,5 @@ public class MachineFactory {
 
         throw new IllegalArgumentException("Unknown machine type: " + type);
     }
+
 }
