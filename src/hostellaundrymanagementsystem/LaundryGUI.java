@@ -650,10 +650,6 @@ public class LaundryGUI extends JFrame {
         return null;
     }
 
-    private String generateNextMachineId(String type) {
-        return MachineFactory.generateNextMachineId(type, machines);
-    }
-
     private void showLogin() {
         contentLayout.show(contentCard, "login");
     }
