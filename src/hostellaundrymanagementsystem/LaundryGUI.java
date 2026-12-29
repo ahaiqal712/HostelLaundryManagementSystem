@@ -38,7 +38,7 @@ public class LaundryGUI extends JFrame {
         student.register();
         admin.register();
         machines.add(MachineFactory.createMachineByVariant("Washer", "M01", "8KG"));
-        machines.add(MachineFactory.createMachineByVariant("Dryer", "M02", "8KG"));
+        machines.add(MachineFactory.createMachineByVariant("Dryer", "D01", "8KG"));
 
         setTitle("Hostel Laundry Management System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -442,8 +442,9 @@ public class LaundryGUI extends JFrame {
         controls.add(updateStatus);
 
         add.addActionListener(e -> {
-            String id = generateNextMachineId();
-            Machine machine = MachineFactory.createMachineByVariant(type.getSelectedItem().toString(), id, variant.getSelectedItem().toString());
+            String typeName = type.getSelectedItem().toString();
+            String id = MachineFactory.generateNextMachineId(typeName, machines);
+            Machine machine = MachineFactory.createMachineByVariant(typeName, id, variant.getSelectedItem().toString());
             admin.addMachine(machine, machines);
             refreshMachineTable(table);
             showInfo("Machine " + id + " added successfully.");
@@ -649,10 +650,8 @@ public class LaundryGUI extends JFrame {
         return null;
     }
 
-    private String generateNextMachineId() {
-        int next = machines.size() + 1;
-        while (findMachine(String.format("M%02d", next)) != null) next++;
-        return String.format("M%02d", next);
+    private String generateNextMachineId(String type) {
+        return MachineFactory.generateNextMachineId(type, machines);
     }
 
     private void showLogin() {

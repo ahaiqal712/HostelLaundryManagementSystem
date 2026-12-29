@@ -1,5 +1,7 @@
 package hostellaundrymanagementsystem;
 
+import java.util.List;
+
 /**
  * GROUP PROJECT
  * CA23112
@@ -7,6 +9,38 @@ package hostellaundrymanagementsystem;
  */
 
 public class MachineFactory {
+
+    public static String getMachineIdPrefix(String type) {
+        if (type != null && type.trim().equalsIgnoreCase("Dryer")) {
+            return "D";
+        }
+        return "M";
+    }
+
+    public static String generateNextMachineId(String type, List<Machine> machines) {
+        String prefix = getMachineIdPrefix(type);
+        int next = 1;
+
+        while (machines != null) {
+            String candidate = String.format(prefix + "%02d", next);
+            boolean exists = false;
+
+            for (Machine machine : machines) {
+                if (machine != null
+                        && machine.getMachineID().equalsIgnoreCase(candidate)) {
+                    exists = true;
+                    break;
+                }
+            }
+
+            if (!exists) {
+                return candidate;
+            }
+            next++;
+        }
+
+        return prefix + "01";
+    }
 
     public static Machine createMachineByVariant(String type, String machineID, String variantCode) {
         if (type == null || variantCode == null) {

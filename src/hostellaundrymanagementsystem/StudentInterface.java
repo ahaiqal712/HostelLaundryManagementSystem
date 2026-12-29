@@ -68,7 +68,7 @@ public class StudentInterface {
                     break;
 
                 case 2:
-                    System.out.print("Enter Machine ID to book (e.g., M01): ");
+                    System.out.print("Enter Machine ID to book (e.g., M01 or D01): ");
                     String mId = scanner.nextLine();
 
                     Machine selected = findMachineById(mId);
@@ -135,7 +135,7 @@ public class StudentInterface {
             return;
         }
 
-        System.out.print("Enter Machine ID to book (e.g., M01): ");
+        System.out.print("Enter Machine ID to book (e.g., M01 or D01): ");
         String mId = scanner.nextLine().trim();
         Machine selected = findMachineById(mId);
 

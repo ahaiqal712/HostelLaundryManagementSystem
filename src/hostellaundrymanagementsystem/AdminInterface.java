@@ -124,7 +124,7 @@ public class AdminInterface {
             return null;
         }
 
-        String newId = generateNextMachineId();
+        String newId = MachineFactory.generateNextMachineId(type, machines);
 
         System.out.println("\nSelect Machine Configuration for " + newId + ":");
         System.out.println("1. 8KG  (Washer RM5.00 / Dryer RM4.00)");
@@ -191,7 +191,7 @@ public class AdminInterface {
             return null;
         }
 
-        String newId = generateNextMachineId();
+        String newId = MachineFactory.generateNextMachineId(type, machines);
 
         try {
             Machine newMachine = MachineFactory.createMachineByVariant(type, newId, "8KG");
@@ -245,15 +245,8 @@ public class AdminInterface {
                 && (type.equalsIgnoreCase("Washer") || type.equalsIgnoreCase("Dryer"));
     }
 
-    private String generateNextMachineId() {
-        int nextNum = machines.size() + 1;
-        String candidate = String.format("M%02d", nextNum);
-
-        while (findMachineById(candidate) != null) {
-            nextNum++;
-            candidate = String.format("M%02d", nextNum);
-        }
-        return candidate;
+    private String generateNextMachineId(String type) {
+        return MachineFactory.generateNextMachineId(type, machines);
     }
 
     // Find Machine by ID

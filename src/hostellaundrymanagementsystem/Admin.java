@@ -76,9 +76,10 @@ public class Admin extends User {
 
         if (machine != null && newType != null && !newType.trim().isEmpty()) {
             try {
+                String newId = MachineFactory.generateNextMachineId(newType, machineList);
                 Machine updated = MachineFactory.createMachine(
                     newType,
-                    machine.getMachineID(),
+                    newId,
                     machine.getPricePerCycle(),
                     8.0,
                     newType.trim().equalsIgnoreCase("dryer") ? 40 : 45
