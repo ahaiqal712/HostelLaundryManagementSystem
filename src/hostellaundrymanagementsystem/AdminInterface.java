@@ -245,10 +245,6 @@ public class AdminInterface {
                 && (type.equalsIgnoreCase("Washer") || type.equalsIgnoreCase("Dryer"));
     }
 
-    private String generateNextMachineId(String type) {
-        return MachineFactory.generateNextMachineId(type, machines);
-    }
-
     // Find Machine by ID
     private Machine findMachineById(String id) {
 
