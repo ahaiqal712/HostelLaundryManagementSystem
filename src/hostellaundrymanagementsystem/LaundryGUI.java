@@ -13,7 +13,6 @@ import java.util.List;
 
 public class LaundryGUI extends JFrame {
 
-    private static final Color NAVY = new Color(32, 50, 74);
     private static final Color NAVY_DARK = new Color(24, 38, 58);
     private static final Color BLUE = new Color(47, 122, 170);
     private static final Color BLUE_LIGHT = new Color(236, 244, 250);
